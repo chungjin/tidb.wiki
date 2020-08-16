@@ -89,7 +89,7 @@ mysql --host 127.0.0.1 --port 4000 -u root
 
 
 ## Modify source code
-- add the log when the tidb dispatch the query
+- add the log when the new transaction begins
 ```golang
 @@ -151,6 +152,7 @@ func (c *Context) NewTxn(context.Context) error {
                 }
