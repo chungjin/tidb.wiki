@@ -91,6 +91,13 @@ mysql --host 127.0.0.1 --port 4000 -u root
 ## Modify source code
 - add the log when the tidb dispatch the query
 ```golang
- func (cc *clientConn) handleQuery(ctx context.Context, sql string) (err error) {
-+       logutil.Logger(ctx).Info("hello transaction")
+@@ -151,6 +152,7 @@ func (c *Context) NewTxn(context.Context) error {
+                }
+        }
+ 
++       logutil.Logger(c.ctx).Info("hello transaction")
+        txn, err := c.Store.Begin()
+        if err != nil {
+                return errors.Trace(err)
+
 ```
